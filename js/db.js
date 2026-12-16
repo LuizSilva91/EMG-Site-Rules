@@ -254,6 +254,124 @@ async function setAdminPin(pin) {
   });
 }
 
+async function requestPersistentStorage() {
+  if (!navigator.storage || !navigator.storage.persist) {
+    return { supported: false, persisted: false };
+  }
+  try {
+    const already = navigator.storage.persisted
+      ? await navigator.storage.persisted()
+      : false;
+    if (already) return { supported: true, persisted: true };
+    const granted = await navigator.storage.persist();
+    return { supported: true, persisted: Boolean(granted) };
+  } catch {
+    return { supported: false, persisted: false };
+  }
+}
+
+async function exportBackupData() {
+  const [drivers, checkins] = await Promise.all([
+    getAllDrivers(),
+    getCheckInLogs(0),
+  ]);
+  return {
+    app: "gxo-driver-checkin",
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    drivers,
+    checkins,
+  };
+}
+
+async function importBackupData(payload) {
+  if (
+    !payload ||
+    !Array.isArray(payload.drivers) ||
+    !Array.isArray(payload.checkins)
+  ) {
+    throw new Error("Invalid backup file format.");
+  }
+
+  const [existingDrivers, existingLogs] = await Promise.all([
+    getAllDrivers(),
+    getCheckInLogs(0),
+  ]);
+  const existingDriverMap = new Map(existingDrivers.map((d) => [d.id, d]));
+  const existingLogKeys = new Set(
+    existingLogs.map((l) => `${l.driverId}|${l.timestamp}|${l.kind}`)
+  );
+
+  const db = await openDb();
+  let driversImported = 0;
+  let logsImported = 0;
+
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(["drivers", "checkins"], "readwrite");
+    const driversStore = tx.objectStore("drivers");
+    const checkinsStore = tx.objectStore("checkins");
+
+    for (const raw of payload.drivers) {
+      if (!raw || !raw.name || !raw.company) continue;
+      const cleanName = String(raw.name).trim().replace(/\s+/g, " ");
+      const cleanCompany = String(raw.company).trim().replace(/\s+/g, " ");
+      const id = makeDriverId(cleanName, cleanCompany);
+      const existing = existingDriverMap.get(id);
+      const incomingTime = Number(raw.updatedAt || raw.lastCheckInAt || 0);
+      const existingTime = existing
+        ? Number(existing.updatedAt || existing.lastCheckInAt || 0)
+        : -1;
+
+      if (!existing || incomingTime >= existingTime) {
+        const record = {
+          id,
+          name: cleanName,
+          nameLower: normalizeText(cleanName),
+          company: cleanCompany,
+          companyLower: normalizeText(cleanCompany),
+          language: raw.language || "en",
+          photoDataUrl: raw.photoDataUrl || null,
+          lastFullCheckInAt: Number(raw.lastFullCheckInAt || 0),
+          lastCheckInAt: Number(raw.lastCheckInAt || 0),
+          updatedAt: incomingTime || Date.now(),
+        };
+        driversStore.put(record);
+        existingDriverMap.set(id, record);
+        driversImported += 1;
+      }
+    }
+
+    for (const log of payload.checkins) {
+      if (!log || !log.driverName || !log.company || !log.timestamp) continue;
+      const driverId = makeDriverId(log.driverName, log.company);
+      const kind = log.kind === "express_24h" ? "express_24h" : "full";
+      const timestamp = Number(log.timestamp);
+      const key = `${driverId}|${timestamp}|${kind}`;
+      if (existingLogKeys.has(key)) continue;
+
+      existingLogKeys.add(key);
+      checkinsStore.add({
+        driverId,
+        driverName: String(log.driverName).trim().replace(/\s+/g, " "),
+        company: String(log.company).trim().replace(/\s+/g, " "),
+        language: log.language || "en",
+        timestamp,
+        kind,
+      });
+      logsImported += 1;
+    }
+
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+
+  return {
+    driversImported,
+    logsImported,
+    totalDrivers: existingDriverMap.size,
+  };
+}
+
 window.DriverApp = window.DriverApp || {};
 window.DriverApp.db = {
   TWENTY_FOUR_HOURS_MS,
@@ -273,5 +391,8 @@ window.DriverApp.db = {
   clearAllData,
   getAdminPin,
   setAdminPin,
+  requestPersistentStorage,
+  exportBackupData,
+  importBackupData,
 };
 })();

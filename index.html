@@ -314,6 +314,22 @@
         <!-- Settings Tab -->
         <div id="tabSettings" class="tab-panel hidden">
           <div class="settings-box">
+            <h4>Backup &amp; Move Data Between Tablets</h4>
+            <p class="field-hint" style="margin-bottom: 10px;">
+              Export all drivers, photos, 24h timers, and check-in logs into one file, or restore a backup onto another tablet (merges with existing records).
+            </p>
+            <div class="express-actions">
+              <button type="button" id="exportBackupBtn" class="btn btn-primary btn-sm">Download Backup (.json)</button>
+              <label class="btn btn-outline btn-sm">
+                <span>Restore Backup (.json)</span>
+                <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+              </label>
+            </div>
+            <p id="backupStatusMsg" class="success-note hidden"></p>
+            <p id="backupErrorMsg" class="error-banner hidden"></p>
+            <p id="storagePersistStatus" class="field-hint" style="margin-top: 8px;"></p>
+          </div>
+          <div class="settings-box">
             <h4>Change Admin PIN</h4>
             <div class="pin-row">
               <input type="password" id="newPinInput" inputmode="numeric" maxlength="12" placeholder="New PIN (min 4 chars)" />

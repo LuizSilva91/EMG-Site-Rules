@@ -17,6 +17,9 @@ const {
   saveFullCheckIn,
   searchDriversByName,
   setAdminPin,
+  requestPersistentStorage,
+  exportBackupData,
+  importBackupData,
 } = window.DriverApp.db;
 const { CameraController } = window.DriverApp;
 
@@ -138,6 +141,11 @@ const els = {
   adminLogCount: document.getElementById("adminLogCount"),
   adminLogsBody: document.getElementById("adminLogsBody"),
   exportCsvBtn: document.getElementById("exportCsvBtn"),
+  exportBackupBtn: document.getElementById("exportBackupBtn"),
+  importBackupInput: document.getElementById("importBackupInput"),
+  backupStatusMsg: document.getElementById("backupStatusMsg"),
+  backupErrorMsg: document.getElementById("backupErrorMsg"),
+  storagePersistStatus: document.getElementById("storagePersistStatus"),
   newPinInput: document.getElementById("newPinInput"),
   saveNewPinBtn: document.getElementById("saveNewPinBtn"),
   pinSavedMsg: document.getElementById("pinSavedMsg"),
@@ -920,6 +928,44 @@ function bindEvents() {
 
   els.exportCsvBtn.addEventListener("click", exportLogsCsv);
 
+  els.exportBackupBtn.addEventListener("click", async () => {
+    showBanner(els.backupErrorMsg, "");
+    els.backupStatusMsg.classList.add("hidden");
+    const backup = await exportBackupData();
+    const blob = new Blob([JSON.stringify(backup)], {
+      type: "application/json;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `gxo-driver-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    els.backupStatusMsg.textContent = `Backup downloaded (${backup.drivers.length} drivers, ${backup.checkins.length} check-ins).`;
+    els.backupStatusMsg.classList.remove("hidden");
+  });
+
+  els.importBackupInput.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    showBanner(els.backupErrorMsg, "");
+    els.backupStatusMsg.classList.add("hidden");
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const res = await importBackupData(parsed);
+      await refreshDriverCache();
+      await renderAdminDrivers();
+      await renderAdminLogs();
+      await checkExactDriverMatch();
+      els.backupStatusMsg.textContent = `Restored ${res.driversImported} driver(s) and ${res.logsImported} log(s). Total saved drivers: ${res.totalDrivers}.`;
+      els.backupStatusMsg.classList.remove("hidden");
+    } catch (err) {
+      showBanner(els.backupErrorMsg, err.message || "Could not read backup file.");
+    }
+  });
+
   els.saveNewPinBtn.addEventListener("click", async () => {
     const val = els.newPinInput.value.trim();
     if (val.length < 4) return;
@@ -961,6 +1007,12 @@ async function init() {
     state.rulesData = await res.json();
   }
   await refreshDriverCache();
+  const persistInfo = await requestPersistentStorage();
+  if (els.storagePersistStatus) {
+    els.storagePersistStatus.textContent = persistInfo.supported
+      ? `Browser persistent storage: ${persistInfo.persisted ? "Active (protected)" : "Standard"}`
+      : "Local IndexedDB storage active";
+  }
   bindEvents();
   applyUiLanguage();
   goToStep(1);
