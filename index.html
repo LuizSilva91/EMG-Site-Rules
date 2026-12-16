@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff4f00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>GXO EMG — Driver Site Check-In</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="assets/logo_1.png" alt="GXO" class="brand-logo" />
+        <div class="brand-text">
+          <h1 id="headerTitle">Driver Site Check-In</h1>
+          <span class="status-pill" id="offlinePill">
+            <span class="status-dot"></span>
+            <span id="offlineStatusText">Local Offline Storage Active</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <img src="assets/logo_2.png" alt="Nestlé" class="partner-logo" />
+        <button type="button" id="openAdminBtn" class="btn btn-ghost btn-sm" title="Transport Office">
+          <span aria-hidden="true">🔒</span>
+          <span id="adminBtnLabel">Transport Office</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Stepper -->
+    <nav class="stepper" id="stepper" aria-label="Check-in steps">
+      <div class="step-item active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label" id="stepLabel1">1. Select Language &amp; Driver Details</span>
+      </div>
+      <div class="step-item" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label" id="stepLabel2">2. Workplace Transport Site Rules</span>
+      </div>
+      <div class="step-item" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label" id="stepLabel3">3. Driver Photo</span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- STEP 1: Language + Driver Identity -->
+      <section id="screenStep1" class="card screen active">
+        <div class="section-block">
+          <h2 id="selectLangHeading" class="block-title">Select your language</h2>
+          <div id="languageGrid" class="language-grid" role="radiogroup" aria-label="Language selection"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group autocomplete-wrapper">
+            <label for="driverNameInput" id="fullNameLabel">Driver Full Name</label>
+            <div class="input-with-clear">
+              <input
+                type="text"
+                id="driverNameInput"
+                autocomplete="off"
+                autocapitalize="words"
+                spellcheck="false"
+                placeholder="Start typing your name..."
+              />
+              <button type="button" id="clearDriverBtn" class="clear-input-btn hidden" aria-label="Clear">&times;</button>
+            </div>
+            <p id="returningHint" class="field-hint">Select your name from the list if you have visited before</p>
+            <div id="autocompleteList" class="autocomplete-list hidden" role="listbox"></div>
+          </div>
+
+          <div class="field-group autocomplete-wrapper">
+            <label for="companyInput" id="companyLabel">Company / Haulier</label>
+            <input
+              type="text"
+              id="companyInput"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              placeholder="Enter your company name..."
+            />
+            <div id="companySuggestions" class="autocomplete-list hidden" role="listbox"></div>
+          </div>
+        </div>
+
+        <!-- 24-Hour Express Check-In Card (shown automatically when matched driver < 24h) -->
+        <div id="expressPassCard" class="express-card hidden">
+          <div class="express-header">
+            <img id="expressPhoto" class="express-avatar" alt="Saved driver photo" />
+            <div class="express-meta">
+              <span class="badge badge-success" id="expressBadge">24h Check-In Active</span>
+              <h3 id="expressTitle">Valid 24-Hour Check-In Found</h3>
+              <p id="expressDriverIdentity" class="express-driver-line"></p>
+              <p id="expressTimingLine" class="express-timing"></p>
+            </div>
+          </div>
+          <p id="expressSubtitle" class="express-subtitle"></p>
+          <div class="express-actions">
+            <button type="button" id="expressConfirmBtn" class="btn btn-success btn-lg">
+              Confirm Check-In
+            </button>
+            <button type="button" id="expressRedoBtn" class="btn btn-outline">
+              Re-read rules / Update photo
+            </button>
+          </div>
+        </div>
+
+        <p id="step1Error" class="error-banner hidden" role="alert"></p>
+
+        <div class="card-footer" id="step1Footer">
+          <button type="button" id="toStep2Btn" class="btn btn-primary btn-lg">
+            Continue to Site Rules &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Site Rules & Acknowledgement -->
+      <section id="screenStep2" class="card screen hidden">
+        <div class="rules-topbar">
+          <div>
+            <h2 id="rulesDocTitle" class="rules-title">GXO – EMG Nestle – Site Rules</h2>
+            <p id="rulesDriverSummary" class="rules-driver-summary"></p>
+          </div>
+          <div id="rulesMiniLangs" class="mini-lang-bar"></div>
+        </div>
+
+        <div id="siteMapContainer" class="site-map-banner hidden">
+          <img id="siteMapImg" alt="Site Map" />
+          <span id="siteMapHint" class="map-zoom-hint">Tap map to enlarge</span>
+        </div>
+
+        <div id="rulesSections" class="rules-sections"></div>
+
+        <p id="rulesFooterMeta" class="rules-doc-meta"></p>
+
+        <div class="ack-box">
+          <label class="checkbox-label" for="ackCheckbox">
+            <input type="checkbox" id="ackCheckbox" />
+            <span id="ackText">I have read and understood all the Workplace Transport Site Rules above.</span>
+          </label>
+        </div>
+
+        <p id="step2Error" class="error-banner hidden" role="alert"></p>
+
+        <div class="card-footer split">
+          <button type="button" id="backToStep1Btn" class="btn btn-outline btn-lg">
+            &larr; <span id="backBtnText1">Back</span>
+          </button>
+          <button type="button" id="toStep3Btn" class="btn btn-primary btn-lg" disabled>
+            <span id="toStep3Text">Continue to Photo</span> &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Driver Photo Capture -->
+      <section id="screenStep3" class="card screen hidden">
+        <h2 id="photoHeading" class="block-title">3. Driver Photo</h2>
+        <p id="photoHint" class="photo-hint">
+          Please look at the camera and take a clear photo. This replaces your previous photo.
+        </p>
+
+        <div class="camera-stage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <img id="capturedPhotoPreview" class="hidden" alt="Captured driver photo" />
+          <canvas id="captureCanvas" class="hidden"></canvas>
+
+          <div id="cameraFallbackBox" class="camera-fallback hidden">
+            <p id="cameraFallbackMsg">Live camera not detected or permission denied on this device.</p>
+            <div class="fallback-buttons">
+              <label class="btn btn-primary">
+                <span id="uploadFallbackLabel">Upload / Use Device Camera</span>
+                <input type="file" id="photoFileInput" accept="image/*" capture="user" hidden />
+              </label>
+              <button type="button" id="demoSnapshotBtn" class="btn btn-outline">
+                Use Test Snapshot (No Webcam)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="camera-controls" id="cameraControlsLive">
+          <button type="button" id="switchCameraBtn" class="btn btn-outline">
+            Switch Camera
+          </button>
+          <button type="button" id="takePhotoBtn" class="btn btn-primary btn-lg">
+            Take Photo
+          </button>
+          <label class="btn btn-ghost">
+            <span id="uploadAltLabel">Upload</span>
+            <input type="file" id="photoFileAltInput" accept="image/*" capture="user" hidden />
+          </label>
+        </div>
+
+        <div class="camera-controls hidden" id="cameraControlsPreview">
+          <button type="button" id="retakePhotoBtn" class="btn btn-outline btn-lg">
+            Retake
+          </button>
+          <button type="button" id="confirmCheckInBtn" class="btn btn-success btn-lg">
+            Confirm &amp; Complete Check-In
+          </button>
+        </div>
+
+        <p id="step3Error" class="error-banner hidden" role="alert"></p>
+
+        <div class="card-footer">
+          <button type="button" id="backToStep2Btn" class="btn btn-outline">
+            &larr; <span id="backBtnText2">Back</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Confirmation -->
+      <section id="screenSuccess" class="card screen success-screen hidden">
+        <div class="success-icon" aria-hidden="true">&#10003;</div>
+        <h2 id="successTitle">Check-In Complete</h2>
+        <p id="successSubtitle" class="success-subtitle"></p>
+        <div class="success-summary" id="successSummary"></div>
+        <p id="autoResetCountdown" class="auto-reset-note"></p>
+        <button type="button" id="nextDriverBtn" class="btn btn-primary btn-lg">
+          Next Driver
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Site Map Lightbox Modal -->
+  <div id="mapModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="mapModalBackdrop"></div>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="mapModalTitle">Site Map</h3>
+        <button type="button" id="closeMapModalBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <div class="modal-body map-modal-body">
+        <img id="mapModalImg" alt="Enlarged Site Map" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Transport Office / Admin Modal -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="adminModalBackdrop"></div>
+    <div class="modal-card modal-card-xl">
+      <div class="modal-header">
+        <h3>Transport Office — Local Records &amp; 24h Status</h3>
+        <button type="button" id="closeAdminModalBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminPinGate" class="modal-body pin-gate">
+        <p>Enter Transport Office PIN (default: <strong>1234</strong>)</p>
+        <div class="pin-row">
+          <input type="password" id="adminPinInput" inputmode="numeric" maxlength="12" placeholder="PIN" />
+          <button type="button" id="unlockAdminBtn" class="btn btn-primary">Unlock</button>
+        </div>
+        <p id="adminPinError" class="error-banner hidden"></p>
+      </div>
+
+      <!-- Admin Content -->
+      <div id="adminBody" class="modal-body hidden">
+        <div class="admin-tabs">
+          <button type="button" class="tab-btn active" data-tab="drivers">Registered Drivers</button>
+          <button type="button" class="tab-btn" data-tab="logs">Check-In Log</button>
+          <button type="button" class="tab-btn" data-tab="settings">Settings &amp; Export</button>
+        </div>
+
+        <!-- Drivers Tab -->
+        <div id="tabDrivers" class="tab-panel active">
+          <div class="admin-toolbar">
+            <input type="search" id="adminDriverSearch" placeholder="Filter by driver name or company..." />
+            <span id="adminDriverCount" class="count-badge">0 drivers</span>
+          </div>
+          <div id="adminDriversList" class="admin-list"></div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="tabLogs" class="tab-panel hidden">
+          <div class="admin-toolbar">
+            <span id="adminLogCount" class="count-badge">0 check-ins</span>
+            <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">Export CSV</button>
+          </div>
+          <div class="table-scroll">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Date / Time</th>
+                  <th>Driver</th>
+                  <th>Company</th>
+                  <th>Language</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody id="adminLogsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tabSettings" class="tab-panel hidden">
+          <div class="settings-box">
+            <h4>Change Admin PIN</h4>
+            <div class="pin-row">
+              <input type="password" id="newPinInput" inputmode="numeric" maxlength="12" placeholder="New PIN (min 4 chars)" />
+              <button type="button" id="saveNewPinBtn" class="btn btn-primary btn-sm">Save PIN</button>
+            </div>
+            <p id="pinSavedMsg" class="success-note hidden">PIN updated.</p>
+          </div>
+          <div class="settings-box danger-zone">
+            <h4>Local Data Management</h4>
+            <p>All driver profiles, photos (one per driver, replaced on retake), and check-in logs are stored locally in this device's IndexedDB.</p>
+            <button type="button" id="clearAllDataBtn" class="btn btn-danger btn-sm">Delete All Local Records</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="data/rules-data.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/db.js"></script>
+  <script defer src="js/camera.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
