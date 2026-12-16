@@ -1062,7 +1062,7 @@
             "Limita de viteză pe amplasament este de 10 mph.",
             "Un sistem unidirecțional este în funcțiune.",
             "Aprindeți luminile de avarie",
-            "După ce părăsiți porțile, vă rugăm să parcați în golful alocat și să mergeți până la biroul de transport prin pasarela pietonală afișată pe hartă.",
+            "După ce părăsiți porțile, vă rugăm să parcați în rampa alocată și să mergeți până la biroul de transport prin pasarela pietonală afișată pe hartă.",
             "Când intri pe site-ul nostru, poți fi supus unui vehicul aleatoriu și căutării personale.",
             "În afară de biroul de transport, nu aveți voie să intrați în depozit decât dacă ați fost autorizat să faceți acest lucru."
           ],
@@ -1090,7 +1090,7 @@
           "id": "section_3",
           "heading": "Foc/Amoniac",
           "items": [
-            "La declanșarea alarmei sau la cererea managerului GXO, opriți imediat motorul și mergeți la punctul de asamblare ca mai sus și așteptați instrucțiuni suplimentare.",
+            "La declanșarea alarmei sau la cererea managerului GXO, opriți imediat motorul și mergeți la punctul de intalnire ca mai sus și așteptați instrucțiuni suplimentare.",
             "NUîncepeți orice mișcare până când tot personalul a reintrat în clădire, curtea este liberă și aveți permisiunea de a face acest lucru."
           ],
           "columns": [],
@@ -1113,9 +1113,9 @@
           "id": "section_5",
           "heading": "Pe site-ul",
           "items": [
-            "Acest site operează aNUpolitica de fumat, cu excepția zonei desemnate, este în fața biroului de transport.",
+            "Acest site interzice strict fumatul, cu excepția zonei desemnate, este în fața biroului de transport.",
             "La accesul în curte urmați pasarelele desemnate",
-            "Aruncați toate deșeurile în coșurile de reciclare furnizate",
+            "Aruncați toate gunoaiele în coșurile de reciclare furnizate",
             "Facilități de asistență socială în zona de odihnă a șoferilor din biroul de transport.",
             "Parcarea nu este permisă peste noapte.",
             "Dacă asistați la un incident sau sunteți implicat într-unul, vă rugăm să raportați acest lucru imediat unui manager."
@@ -1130,7 +1130,7 @@
           "id": "section_6",
           "heading": "Procedura Safe Cab",
           "items": [
-            "VehiculeNU TREBUIEsă fie lăsat nesupravegheat cu cheile în contact în orice moment. Când sunt parcate sau andocate, ușile trebuie încuiate, iar cheile trebuie predate contactului GXO relevant."
+            "Vehiculele NU TREBUIEsă fie lăsate nesupravegheate cu cheile în contact în orice moment. Când sunt parcate sau pe rampă, ușile trebuie încuiate, iar cheile trebuie predate contactului GXO relevant."
           ],
           "columns": [],
           "images": [
@@ -1144,7 +1144,7 @@
             "Așteptați lumina verde înainte de a merge înapoi pe andocare",
             "Aplicați frâna remorcii, deconectați-vă de la remorcă și trageți unitatea în locurile de parcare din curte",
             "Când scăpați o remorcă în zona de parcare, inversați calea fixă ​​și aplicați frâna remorcii.",
-            "NUîncercați să vă conectați la remorcă până când sunteți autorizat să facă acest lucru"
+            "NUîncercați să vă conectați la remorcă până când sunteți autorizat să faceti acest lucru"
           ],
           "columns": [],
           "images": [
@@ -1154,27 +1154,27 @@
         },
         {
           "id": "section_8",
-          "heading": "Campanie BLACK",
+          "heading": "Campania BLACK",
           "items": [],
           "columns": [
             {
               "title": "Decuplare",
               "items": [
-                "Aplicați întotdeauna cabină și remorcăBgrebla mai intai",
-                "Aterizare inferioarăLde ex",
-                "DeconectaOliniile ir",
-                "Deconectați câineleCbuză (clemă de siguranță)",
-                "Trage deKpârghie ingpin"
+                "Acționați întotdeauna mai întâi frâna capului tractor și a remorcii",
+                "Coborâți picioarele de sprijin",
+                "Deconectați furtunurile de aer",
+                "Scoateți clema de siguranță (siguranța de blocare)",
+                "Trageți maneta cuiului de cuplare (kingpin)"
               ]
             },
             {
               "title": "Cuplare",
               "items": [
-                "ConectațiKingpin",
-                "Conectați câineleCbuză (clemă de siguranță)",
-                "Conectați-văOliniile ir",
-                "Ridicați aterizareaLde ex",
-                "Lansați trailerulBgrebla"
+                "Cuplați cuiul de cuplare (kingpin)",
+                "Fixați clema de siguranță (siguranța de blocare)",
+                "Conectați furtunurile de aer",
+                "Ridicați picioarele de sprijin",
+                "Eliberați frâna remorcii"
               ]
             }
           ],

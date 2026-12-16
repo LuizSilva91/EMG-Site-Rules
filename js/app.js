@@ -33,6 +33,7 @@ const state = {
 };
 
 const els = {
+  appShell: document.getElementById("appShell"),
   headerTitle: document.getElementById("headerTitle"),
   adminBtnLabel: document.getElementById("adminBtnLabel"),
   screens: {
@@ -41,6 +42,16 @@ const els = {
     3: document.getElementById("screenStep3"),
     4: document.getElementById("screenSuccess"),
   },
+  welcomeHero: document.getElementById("welcomeHero"),
+  welcomeTitle: document.getElementById("welcomeTitle"),
+  welcomeSubtitle: document.getElementById("welcomeSubtitle"),
+  chipSpeed: document.getElementById("chipSpeed"),
+  chipPpe: document.getElementById("chipPpe"),
+  chipPass: document.getElementById("chipPass"),
+  flowStrip: document.getElementById("flowStrip"),
+  flowStep1: document.getElementById("flowStep1"),
+  flowStep2: document.getElementById("flowStep2"),
+  flowStep3: document.getElementById("flowStep3"),
   selectLangHeading: document.getElementById("selectLangHeading"),
   languageGrid: document.getElementById("languageGrid"),
   fullNameLabel: document.getElementById("fullNameLabel"),
@@ -163,6 +174,14 @@ function applyUiLanguage() {
   document.documentElement.lang = L;
 
   els.headerTitle.textContent = t(L, "appTitle");
+  els.welcomeTitle.textContent = t(L, "welcomeTitle");
+  els.welcomeSubtitle.textContent = t(L, "welcomeSubtitle");
+  els.chipSpeed.textContent = t(L, "chipSpeed");
+  els.chipPpe.textContent = t(L, "chipPpe");
+  els.chipPass.textContent = t(L, "chipPass");
+  els.flowStep1.textContent = t(L, "flowStep1");
+  els.flowStep2.textContent = t(L, "flowStep2");
+  els.flowStep3.textContent = t(L, "flowStep3");
 
   els.selectLangHeading.textContent = t(L, "selectLanguage");
   els.fullNameLabel.textContent = t(L, "fullNameLabel");
@@ -329,8 +348,13 @@ function updateExpressPassCard() {
   if (!driver || state.forceFullFlow || !isWithin24h(driver)) {
     els.expressPassCard.classList.add("hidden");
     els.step1Footer.classList.remove("hidden");
+    els.welcomeHero.classList.remove("hidden");
+    els.flowStrip.classList.remove("hidden");
     return;
   }
+
+  els.welcomeHero.classList.add("hidden");
+  els.flowStrip.classList.add("hidden");
 
   const L = state.language;
   els.expressPhoto.src = driver.photoDataUrl || "assets/icons/icon-192.png";

@@ -1,4 +1,4 @@
-const CACHE_NAME = "gxo-driver-checkin-v3";
+const CACHE_NAME = "gxo-driver-checkin-v6";
 
 const PRECACHE_ASSETS = [
   "./",
