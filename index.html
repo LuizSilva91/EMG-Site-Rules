@@ -19,37 +19,17 @@
         <img src="assets/logo_1.png" alt="GXO" class="brand-logo" />
         <div class="brand-text">
           <h1 id="headerTitle">Driver Site Check-In</h1>
-          <span class="status-pill" id="offlinePill">
-            <span class="status-dot"></span>
-            <span id="offlineStatusText">Local Offline Storage Active</span>
-          </span>
         </div>
       </div>
 
       <div class="topbar-actions">
         <img src="assets/logo_2.png" alt="Nestlé" class="partner-logo" />
-        <button type="button" id="openAdminBtn" class="btn btn-ghost btn-sm" title="Transport Office">
+        <button type="button" id="openAdminBtn" class="btn btn-ghost btn-sm" title="Admin Panel">
           <span aria-hidden="true">🔒</span>
-          <span id="adminBtnLabel">Transport Office</span>
+          <span id="adminBtnLabel">Admin Panel</span>
         </button>
       </div>
     </header>
-
-    <!-- Progress Stepper -->
-    <nav class="stepper" id="stepper" aria-label="Check-in steps">
-      <div class="step-item active" data-step="1">
-        <span class="step-num">1</span>
-        <span class="step-label" id="stepLabel1">1. Select Language &amp; Driver Details</span>
-      </div>
-      <div class="step-item" data-step="2">
-        <span class="step-num">2</span>
-        <span class="step-label" id="stepLabel2">2. Workplace Transport Site Rules</span>
-      </div>
-      <div class="step-item" data-step="3">
-        <span class="step-num">3</span>
-        <span class="step-label" id="stepLabel3">3. Driver Photo</span>
-      </div>
-    </nav>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -73,22 +53,24 @@
                 placeholder="Start typing your name..."
               />
               <button type="button" id="clearDriverBtn" class="clear-input-btn hidden" aria-label="Clear">&times;</button>
+              <div id="autocompleteList" class="autocomplete-list hidden" role="listbox"></div>
             </div>
             <p id="returningHint" class="field-hint">Select your name from the list if you have visited before</p>
-            <div id="autocompleteList" class="autocomplete-list hidden" role="listbox"></div>
           </div>
 
           <div class="field-group autocomplete-wrapper">
             <label for="companyInput" id="companyLabel">Company / Haulier</label>
-            <input
-              type="text"
-              id="companyInput"
-              autocomplete="off"
-              autocapitalize="words"
-              spellcheck="false"
-              placeholder="Enter your company name..."
-            />
-            <div id="companySuggestions" class="autocomplete-list hidden" role="listbox"></div>
+            <div class="input-with-clear">
+              <input
+                type="text"
+                id="companyInput"
+                autocomplete="off"
+                autocapitalize="words"
+                spellcheck="false"
+                placeholder="Enter your company name..."
+              />
+              <div id="companySuggestions" class="autocomplete-list hidden" role="listbox"></div>
+            </div>
           </div>
         </div>
 
@@ -163,7 +145,6 @@
 
       <!-- STEP 3: Driver Photo Capture -->
       <section id="screenStep3" class="card screen hidden">
-        <h2 id="photoHeading" class="block-title">3. Driver Photo</h2>
         <p id="photoHint" class="photo-hint">
           Please look at the camera and take a clear photo. This replaces your previous photo.
         </p>
@@ -251,13 +232,13 @@
     <div class="modal-backdrop" id="adminModalBackdrop"></div>
     <div class="modal-card modal-card-xl">
       <div class="modal-header">
-        <h3>Transport Office — Local Records &amp; 24h Status</h3>
+        <h3>Admin Panel — Local Records &amp; 24h Status</h3>
         <button type="button" id="closeAdminModalBtn" class="btn btn-outline btn-sm">Close</button>
       </div>
 
       <!-- PIN Gate -->
       <div id="adminPinGate" class="modal-body pin-gate">
-        <p>Enter Transport Office PIN (default: <strong>1234</strong>)</p>
+        <p>Enter Admin Panel PIN (default: <strong>1234</strong>)</p>
         <div class="pin-row">
           <input type="password" id="adminPinInput" inputmode="numeric" maxlength="12" placeholder="PIN" />
           <button type="button" id="unlockAdminBtn" class="btn btn-primary">Unlock</button>

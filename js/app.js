@@ -34,14 +34,7 @@ const state = {
 
 const els = {
   headerTitle: document.getElementById("headerTitle"),
-  offlineStatusText: document.getElementById("offlineStatusText"),
   adminBtnLabel: document.getElementById("adminBtnLabel"),
-  stepper: document.getElementById("stepper"),
-  stepLabels: [
-    document.getElementById("stepLabel1"),
-    document.getElementById("stepLabel2"),
-    document.getElementById("stepLabel3"),
-  ],
   screens: {
     1: document.getElementById("screenStep1"),
     2: document.getElementById("screenStep2"),
@@ -87,7 +80,6 @@ const els = {
   toStep3Btn: document.getElementById("toStep3Btn"),
   toStep3Text: document.getElementById("toStep3Text"),
 
-  photoHeading: document.getElementById("photoHeading"),
   photoHint: document.getElementById("photoHint"),
   cameraVideo: document.getElementById("cameraVideo"),
   capturedPhotoPreview: document.getElementById("capturedPhotoPreview"),
@@ -171,12 +163,6 @@ function applyUiLanguage() {
   document.documentElement.lang = L;
 
   els.headerTitle.textContent = t(L, "appTitle");
-  els.offlineStatusText.textContent = t(L, "onlineMode");
-  els.adminBtnLabel.textContent = t(L, "adminBtn");
-
-  els.stepLabels[0].textContent = t(L, "step1Title");
-  els.stepLabels[1].textContent = t(L, "step2Title");
-  els.stepLabels[2].textContent = t(L, "step3Title");
 
   els.selectLangHeading.textContent = t(L, "selectLanguage");
   els.fullNameLabel.textContent = t(L, "fullNameLabel");
@@ -198,7 +184,6 @@ function applyUiLanguage() {
   els.backBtnText1.textContent = t(L, "back");
   els.toStep3Text.textContent = t(L, "continueToPhoto");
 
-  els.photoHeading.textContent = t(L, "step3Title");
   els.photoHint.textContent = t(L, "photoHint");
   els.switchCameraBtn.textContent = t(L, "switchCamera");
   els.takePhotoBtn.textContent = t(L, "takePhoto");
@@ -271,13 +256,6 @@ function goToStep(stepNum) {
   Object.entries(els.screens).forEach(([k, sec]) => {
     sec.classList.toggle("hidden", Number(k) !== stepNum);
     sec.classList.toggle("active", Number(k) === stepNum);
-  });
-
-  els.stepper.classList.toggle("hidden", stepNum === 4);
-  document.querySelectorAll(".step-item").forEach((item) => {
-    const s = Number(item.dataset.step);
-    item.classList.toggle("active", s === stepNum);
-    item.classList.toggle("done", s < stepNum);
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -945,7 +923,6 @@ async function registerServiceWorker() {
   if ("serviceWorker" in navigator && isSecureHost) {
     try {
       await navigator.serviceWorker.register("./sw.js");
-      els.offlineStatusText.textContent = t(state.language, "offlineReady");
     } catch {
       // Service worker registration skipped if unsupported context
     }
