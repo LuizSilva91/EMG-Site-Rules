@@ -164,18 +164,31 @@ html, body {
   color: #ffffff;
 }
 
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#screenStep1,
+#screenStep3,
+#screenSuccess {
+  margin: auto 0;
+}
+
 /* Card */
 .card {
   background: var(--surface);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: 22px 24px;
   box-shadow: var(--shadow);
   border: 1px solid #e2e8f0;
 }
 
 .block-title {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -183,20 +196,20 @@ html, body {
 .language-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .lang-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
+  gap: 10px;
+  padding: 12px;
   border: 2px solid var(--border);
   border-radius: 10px;
   background: var(--surface-alt);
   cursor: pointer;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink);
   transition: border-color 0.15s, background 0.15s, transform 0.1s;
@@ -243,19 +256,19 @@ html, body {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px;
 }
 
 .field-group {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .field-group label {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 
 .input-with-clear {
@@ -268,7 +281,7 @@ input[type="text"],
 input[type="password"],
 input[type="search"] {
   width: 100%;
-  padding: 11px 14px;
+  padding: 13px 14px;
   font-size: 1rem;
   border: 2px solid var(--border);
   border-radius: 10px;
@@ -512,7 +525,7 @@ input[type="search"]:focus {
 }
 
 .card-footer {
-  margin-top: 14px;
+  margin-top: 20px;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
@@ -1109,6 +1122,10 @@ input[type="search"]:focus {
   input[type="search"] {
     padding: 10px 12px;
     font-size: 0.96rem;
+  }
+
+  .card-footer {
+    margin-top: 12px;
   }
 
   .card-footer .btn-lg {
