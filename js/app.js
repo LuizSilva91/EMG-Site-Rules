@@ -1,6 +1,7 @@
 (function () {
 const { t } = window.DriverApp.i18n;
 const {
+  TWENTY_FOUR_HOURS_MS,
   clearAllData,
   deleteDriver,
   expireDriver24h,
@@ -598,7 +599,21 @@ async function resetForNextDriver() {
 
 async function renderAdminDrivers() {
   const filter = normalizeText(els.adminDriverSearch.value);
-  const drivers = await getAllDrivers();
+  const [drivers, logs] = await Promise.all([
+    getAllDrivers(),
+    getCheckInLogs(0),
+  ]);
+  const cutoff = Date.now() - TWENTY_FOUR_HOURS_MS;
+  const visits24hByDriver = new Map();
+  for (const log of logs) {
+    if (log.timestamp >= cutoff) {
+      visits24hByDriver.set(
+        log.driverId,
+        (visits24hByDriver.get(log.driverId) || 0) + 1
+      );
+    }
+  }
+
   const filtered = filter
     ? drivers.filter(
         (d) => d.nameLower.includes(filter) || d.companyLower.includes(filter)
@@ -615,9 +630,11 @@ async function renderAdminDrivers() {
   els.adminDriversList.innerHTML = filtered
     .map((d) => {
       const valid = isWithin24h(d);
+      const visits24h = visits24hByDriver.get(d.id) || 0;
       const badge = valid
         ? `<span class="badge badge-success">Valid 24h (${formatDurationShort(getRemaining24hMs(d))} left)</span>`
         : `<span class="badge badge-warning">24h Expired</span>`;
+      const visitsBadge = `<span class="badge badge-info">On site (24h): ${visits24h}</span>`;
       const fullAt = d.lastFullCheckInAt
         ? new Date(d.lastFullCheckInAt).toLocaleString()
         : "—";
@@ -632,7 +649,7 @@ async function renderAdminDrivers() {
             <div class="admin-driver-sub">
               Language: ${esc((d.language || "en").toUpperCase())} • Rules/Photo: ${esc(fullAt)} • Last Entry: ${esc(lastAt)}
             </div>
-            <div style="margin-top:4px;">${badge}</div>
+            <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:6px;">${badge}${visitsBadge}</div>
           </div>
           <div class="admin-driver-actions">
             ${

@@ -1111,7 +1111,7 @@ window.RULES_DATA = {
         },
         {
           "id": "section_5",
-          "heading": "Pe site-ul",
+          "heading": "Pe site",
           "items": [
             "Acest site interzice strict fumatul, cu excepția zonei desemnate, este în fața biroului de transport.",
             "La accesul în curte urmați pasarelele desemnate",

@@ -513,6 +513,11 @@ input[type="search"]:focus {
   color: var(--warning);
 }
 
+.badge-info {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
 /* 24h Express Card */
 .express-card {
   margin-top: 20px;
