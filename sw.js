@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const CACHE_NAME = "gxo-driver-checkin-v8";
+=======
+const CACHE_NAME = "gxo-driver-checkin-v9";
+>>>>>>> 03d7fc5 (Show 24h site visit count per driver in Admin Panel)
 
 const PRECACHE_ASSETS = [
   "./",
