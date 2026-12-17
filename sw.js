@@ -10,7 +10,6 @@ const PRECACHE_ASSETS = [
   "./js/camera.js",
   "./js/db.js",
   "./js/i18n.js",
-  "./data/rules.json",
   "./data/rules-data.js",
   "./assets/logo_1.png",
   "./assets/logo_2.png",

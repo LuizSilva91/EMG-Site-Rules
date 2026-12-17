@@ -1040,12 +1040,9 @@ async function registerServiceWorker() {
 }
 
 async function init() {
-  if (window.RULES_DATA) {
-    state.rulesData = window.RULES_DATA;
-  } else {
-    const res = await fetch("./data/rules.json");
-    state.rulesData = await res.json();
-  }
+
+  state.rulesData = window.RULES_DATA;
+  
   await refreshDriverCache();
   const persistInfo = await requestPersistentStorage();
   if (els.storagePersistStatus) {
