@@ -12,7 +12,9 @@ window.RULES_DATA = {
     "pl",
     "ro",
     "ru",
-    "tr"
+    "tr",
+    "pt",
+    "es"
   ],
   "languages": {
     "en": {
@@ -1554,6 +1556,350 @@ window.RULES_DATA = {
           "heading": "Römork/Konteynerin Sahadaki Hareketleri",
           "items": [
             "Bir römork veya konteynerin başka bir bölmeye taşınması gerekiyorsa, römork bölmeden çıkarılmalı ve römorkun sahaya girebilmesi için kapılar mutlaka kapatılmalıdır."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+        "pt": {
+      "code": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "flag": "assets/flags/pt.png",
+      "title": "GXO – EMG Nestle – Regras das Instalações",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Acesso e Segurança",
+          "items": [
+            "O limite de velocidade nas instalações é de 10 mph.",
+            "Está em vigor um sistema de sentido único.",
+            "Ligue os quatro piscas (luzes de emergência).",
+            "Após sair da portaria, estacione no lugar atribuído e dirija-se a pé ao escritório de transportes pela passagem pedonal indicada no mapa.",
+            "Ao entrar nas nossas instalações, poderá ser sujeito a uma revista aleatória ao veículo e pessoal.",
+            "Além do escritório de transportes, não é permitida a entrada no armazém salvo autorização expressa."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "EPI",
+          "items": [
+            "É obrigatório o uso permanente de calçado de segurança e colete de alta visibilidade.",
+            "Certifique-se de que o colete de alta visibilidade está totalmente fechado para garantir visibilidade a 360°."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Incêndio / Amoníaco",
+          "items": [
+            "Ao soar o alarme ou a pedido de um gestor da GXO, desligue imediatamente o motor, dirija-se ao ponto de encontro indicado acima e aguarde novas instruções.",
+            "NÃO inicie qualquer movimento até que todo o pessoal tenha regressado ao edifício, o parque esteja livre e tenha permissão para o fazer."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "Existe uma política de tolerância zero para a condução sob o efeito de álcool nas nossas instalações; poderão ser realizados testes de alcoolémia e, caso um motorista ultrapasse o limite legal, as chaves serão retidas e a polícia será notificada."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "Nas Instalações",
+          "items": [
+            "É PROIBIDO fumar nestas instalações, exceto na área designada em frente ao escritório de transportes.",
+            "Ao aceder ao parque, siga sempre os caminhos pedonais assinalados.",
+            "Coloque todos os resíduos nos contentores de reciclagem disponibilizados.",
+            "Instalações sociais disponíveis na área de descanso dos motoristas no escritório de transportes.",
+            "Não é permitido pernoitar / estacionar durante a noite.",
+            "Se testemunhar ou estiver envolvido num incidente, informe imediatamente um gestor."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Procedimento de Cabina Segura",
+          "items": [
+            "Os veículos NUNCA devem ser deixados sem vigilância com as chaves na ignição. Quando estacionados ou encostados ao cais, as portas devem ficar trancadas e as chaves entregues ao contacto GXO responsável."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Procedimento de Acostagem ao Cais",
+          "items": [
+            "Aguarde pela luz verde antes de fazer marcha-atrás para o cais.",
+            "Aplique o travão do reboque, desengate o reboque e estacione o trator nos lugares de estacionamento do outro lado do parque.",
+            "Ao deixar um reboque na zona de estacionamento, recue sobre os calços fixos e aplique o travão do reboque.",
+            "NÃO tente engatar o reboque até estar autorizado a fazê-lo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "Campanha BLACK",
+          "items": [],
+          "columns": [
+            {
+              "title": "Desengatar",
+              "items": [
+                "Aplique sempre primeiro o travão da cabina e do reboque",
+                "Baixe os pés de apoio",
+                "Desligue os tubos de ar",
+                "Retire a patilha de segurança (safety clip)",
+                "Puxe a alavanca do pino-rei (kingpin)"
+              ]
+            },
+            {
+              "title": "Engatar",
+              "items": [
+                "Engate o pino-rei (kingpin)",
+                "Coloque a patilha de segurança (safety clip)",
+                "Ligue os tubos de ar",
+                "Levante os pés de apoio",
+                "Solte o travão do reboque"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Retirar o seu Reboque",
+          "items": [
+            "NÃO tente retirar o reboque antes de estar autorizado. Aguarde pela luz verde e conclua as verificações de segurança antes de retirar o reboque.",
+            "NÃO tente retirar o reboque enquanto a luz vermelha estiver acesa. SE a luz estiver vermelha, informe o escritório de transportes e aguarde a conclusão das verificações necessárias antes de regressar ao veículo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Ambiente",
+          "items": [
+            "Informe imediatamente um gestor sobre quaisquer derrames ou problemas ambientais."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Movimentação de Reboques/Contentores no Parque",
+          "items": [
+            "Se um reboque ou contentor precisar de ser deslocado para outro cais, deve ser retirado do cais e as portas DEVEM ser fechadas antes de circular pelo parque."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+    "es": {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "flag": "assets/flags/es.png",
+      "title": "GXO – EMG Nestle – Normas del Sitio",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Acceso y Seguridad",
+          "items": [
+            "El límite de velocidad en las instalaciones es de 10 mph.",
+            "Está en vigor un sistema de sentido único.",
+            "Encienda las luces de emergencia (intermitentes).",
+            "Después de salir de la garita, aparque en la plaza asignada y camine hasta la oficina de transporte por el paso peatonal indicado en el mapa.",
+            "Al entrar en nuestras instalaciones, puede ser sometido a una inspección aleatoria de su vehículo y personal.",
+            "Aparte de la oficina de transporte, no está permitido entrar al almacén a menos que cuente con autorización."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "EPI",
+          "items": [
+            "Debe llevar calzado de seguridad y chaleco de alta visibilidad en todo momento.",
+            "Asegúrese de que su chaleco de alta visibilidad esté completamente abrochado para garantizar una visibilidad de 360°."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Incendio / Amoníaco",
+          "items": [
+            "Al sonar la alarma o a petición de un responsable de GXO, apague el motor inmediatamente, diríjase al punto de reunión indicado arriba y espere nuevas instrucciones.",
+            "NO inicie ningún movimiento hasta que todo el personal haya regresado al edificio, el patio esté despejado y tenga permiso para hacerlo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "Existe una política de tolerancia cero hacia la conducción bajo los efectos del alcohol en nuestras instalaciones; se pueden realizar pruebas de alcoholemia y, si un conductor supera el límite legal, se retendrán sus llaves y se avisará a la policía."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "En las Instalaciones",
+          "items": [
+            "Está PROHIBIDO fumar en estas instalaciones, excepto en la zona designada frente a la oficina de transporte.",
+            "Al acceder al patio, siga los pasos peatonales señalizados.",
+            "Deposite todos los residuos en los contenedores de reciclaje disponibles.",
+            "Instalaciones de descanso disponibles en el área de conductores en la oficina de transporte.",
+            "No está permitido aparcar durante la noche.",
+            "Si presencia o se ve involucrado en un incidente, infórmelo inmediatamente a un responsable."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Procedimiento de Cabina Segura",
+          "items": [
+            "Los vehículos NO DEBEN dejarse nunca desatendidos con las llaves puestas en el contacto. Al aparcar o atracar en muelle, las puertas deben quedar cerradas con llave y las llaves entregadas al contacto correspondiente de GXO."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Procedimiento de Atraque en Muelle",
+          "items": [
+            "Espere la luz verde antes de dar marcha atrás hacia el muelle.",
+            "Aplique el freno del remolque, desenganche el remolque y estacione la tractora en las plazas de aparcamiento al otro lado del patio.",
+            "Al dejar un remolque en la zona de aparcamiento, dé marcha atrás sobre los calzos fijos y aplique el freno del remolque.",
+            "NO intente enganchar el remolque hasta estar autorizado para hacerlo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "Campaña BLACK",
+          "items": [],
+          "columns": [
+            {
+              "title": "Desenganche",
+              "items": [
+                "Aplique siempre primero el freno de la cabina y del remolque",
+                "Baje las patas de apoyo",
+                "Desconecte las mangueras de aire",
+                "Retire el pasador de seguridad (safety clip)",
+                "Tire de la palanca del kingpin"
+              ]
+            },
+            {
+              "title": "Enganche",
+              "items": [
+                "Conecte el kingpin",
+                "Coloque el pasador de seguridad (safety clip)",
+                "Conecte las mangueras de aire",
+                "Suba las patas de apoyo",
+                "Suelte el freno del remolque"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Retirar su Remolque",
+          "items": [
+            "NO intente retirar el remolque antes de estar autorizado. Espere la luz verde y complete sus comprobaciones de seguridad antes de retirar el remolque.",
+            "NO intente retirar el remolque mientras la luz roja esté encendida. SI la luz está roja, informe a la oficina de transporte y espere a que se completen las comprobaciones necesarias antes de volver al vehículo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Medio Ambiente",
+          "items": [
+            "Informe inmediatamente a un responsable sobre cualquier derrame o problema medioambiental."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Movimientos de Remolques/Contenedores en el Patio",
+          "items": [
+            "Si un remolque o contenedor necesita ser movido a otro muelle, debe retirarse del muelle y las puertas DEBEN cerrarse antes de circular por el patio."
           ],
           "columns": [],
           "images": [

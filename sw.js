@@ -24,6 +24,8 @@ const PRECACHE_ASSETS = [
   "./assets/flags/ro.png",
   "./assets/flags/ru.png",
   "./assets/flags/tr.png",
+  "./assets/flags/pt.png",
+  "./assets/flags/es.png",
   "./assets/rules/site_map.png",
   "./assets/rules/row1_image2.png",
   "./assets/rules/row1_image3.png",

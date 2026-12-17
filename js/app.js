@@ -507,9 +507,6 @@ async function selectAutocompleteDriver(driverId) {
 
   state.matchedDriver = driver;
   state.forceFullFlow = false;
-  if (driver.language && state.rulesData?.languages?.[driver.language]) {
-    state.language = driver.language;
-  }
   applyUiLanguage();
   updateExpressPassCard();
 }
