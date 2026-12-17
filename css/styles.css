@@ -1354,6 +1354,29 @@ input[type="search"]:focus {
   }
 }
 
+/* ---------------- One-Way Site Map Arrows ---------------- */
+.map-overlay-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.oneway-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ow-line {
+  stroke: #ff4f00;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.85));
+}
+
 /* ---------------- Dark Theme ---------------- */
 [data-theme="dark"] {
   --bg: #0b1120;

@@ -151,7 +151,29 @@
         </div>
 
         <div id="siteMapContainer" class="site-map-banner hidden">
-          <img id="siteMapImg" alt="Site Map" />
+          <div class="map-overlay-wrap">
+            <img id="siteMapImg" alt="Site Map" />
+            <svg class="oneway-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="owArrow1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff4f00" stroke="#ffffff" stroke-width="0.8" />
+                </marker>
+              </defs>
+              <!-- Left road: Start from Gatehouse, Top to Bottom -->
+              <line x1="7" y1="18" x2="14" y2="28" class="ow-line" marker-end="url(#owArrow1)" />
+              <line x1="15" y1="33" x2="15" y2="49" class="ow-line" marker-end="url(#owArrow1)" />
+              <line x1="11" y1="58" x2="11" y2="74" class="ow-line" marker-end="url(#owArrow1)" />
+              <line x1="11" y1="77" x2="11" y2="88" class="ow-line" marker-end="url(#owArrow1)" />
+              <!-- Bottom road: Left to Right -->
+              <line x1="25" y1="90" x2="45" y2="90" class="ow-line" marker-end="url(#owArrow1)" />
+              <line x1="58" y1="90" x2="78" y2="90" class="ow-line" marker-end="url(#owArrow1)" />
+              <!-- Right road: Bottom to Top -->
+              <line x1="94" y1="78" x2="94" y2="58" class="ow-line" marker-end="url(#owArrow1)" />
+              <line x1="94" y1="48" x2="94" y2="30" class="ow-line" marker-end="url(#owArrow1)" />
+              <!-- Top road: Right to Left (stops clear of Pedestrian Walkway label) -->
+              <line x1="88" y1="24" x2="54" y2="24" class="ow-line" marker-end="url(#owArrow1)" />
+            </svg>
+          </div>
           <span id="siteMapHint" class="map-zoom-hint">Tap map to enlarge</span>
         </div>
 
@@ -257,7 +279,29 @@
         <button type="button" id="closeMapModalBtn" class="btn btn-outline btn-sm">Close</button>
       </div>
       <div class="modal-body map-modal-body">
-        <img id="mapModalImg" alt="Enlarged Site Map" />
+        <div class="map-overlay-wrap">
+          <img id="mapModalImg" alt="Enlarged Site Map" />
+          <svg class="oneway-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="owArrow2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff4f00" stroke="#ffffff" stroke-width="0.8" />
+              </marker>
+            </defs>
+            <!-- Left road: Start from Gatehouse, Top to Bottom -->
+            <line x1="7" y1="18" x2="14" y2="28" class="ow-line" marker-end="url(#owArrow2)" />
+            <line x1="15" y1="33" x2="15" y2="49" class="ow-line" marker-end="url(#owArrow2)" />
+            <line x1="11" y1="58" x2="11" y2="74" class="ow-line" marker-end="url(#owArrow2)" />
+            <line x1="11" y1="77" x2="11" y2="88" class="ow-line" marker-end="url(#owArrow2)" />
+            <!-- Bottom road: Left to Right -->
+            <line x1="25" y1="90" x2="45" y2="90" class="ow-line" marker-end="url(#owArrow2)" />
+            <line x1="58" y1="90" x2="78" y2="90" class="ow-line" marker-end="url(#owArrow2)" />
+            <!-- Right road: Bottom to Top -->
+            <line x1="94" y1="78" x2="94" y2="58" class="ow-line" marker-end="url(#owArrow2)" />
+            <line x1="94" y1="48" x2="94" y2="30" class="ow-line" marker-end="url(#owArrow2)" />
+            <!-- Top road: Right to Left (stops clear of Pedestrian Walkway label) -->
+            <line x1="88" y1="24" x2="54" y2="24" class="ow-line" marker-end="url(#owArrow2)" />
+          </svg>
+        </div>
       </div>
     </div>
   </div>
