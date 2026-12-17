@@ -14,7 +14,11 @@ window.RULES_DATA = {
     "ru",
     "tr",
     "pt",
-    "es"
+    "es",
+    "uk",
+    "lt",
+    "hu",
+    "sq"
   ],
   "languages": {
     "en": {
@@ -1900,6 +1904,694 @@ window.RULES_DATA = {
           "heading": "Movimientos de Remolques/Contenedores en el Patio",
           "items": [
             "Si un remolque o contenedor necesita ser movido a otro muelle, debe retirarse del muelle y las puertas DEBEN cerrarse antes de circular por el patio."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+        "uk": {
+      "code": "uk",
+      "name": "Ukrainian",
+      "nativeName": "Українська",
+      "flag": "assets/flags/uk.png",
+      "title": "GXO – EMG Nestle – Правила об'єкта",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Доступ і безпека",
+          "items": [
+            "Обмеження швидкості на території становить 10 mph.",
+            "На території діє система одностороннього руху.",
+            "Увімкніть аварійну світлову сигналізацію.",
+            "Після виїзду з КПП припаркуйтеся на призначеному місці та пройдіть пішки до транспортного офісу по пішохідній доріжці, вказаній на карті.",
+            "При в'їзді на нашу територію ви можете підлягати вибірковій перевірці транспортного засобу та особистому огляду.",
+            "Окрім транспортного офісу, вхід до складу заборонений без відповідного дозволу."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "ЗІЗ",
+          "items": [
+            "Ви повинні постійно носити захисне взуття та сигнальний жилет високої видимості.",
+            "Переконайтеся, що сигнальний жилет повністю застебнутий для забезпечення видимості на 360°."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Пожежа / Аміак",
+          "items": [
+            "При спрацюванні сигналізації або за вимогою менеджера GXO негайно вимкніть двигун, перейдіть до місця збору, зазначеного вище, та чекайте подальших інструкцій.",
+            "НЕ починайте жодного руху, доки весь персонал не повернеться в будівлю, двір не буде вільним і ви не отримаєте дозвіл."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "На нашій території діє політика нульової толерантності до керування у нетверезому стані; може проводитися тест на алкоголь, і якщо водій перевищить допустиму норму, ключі буде вилучено та викликано поліцію."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "На території",
+          "items": [
+            "Куріння на цій території ЗАБОРОНЕНО, за винятком спеціально відведеного місця навпроти транспортного офісу.",
+            "Пересуваючись по двору, дотримуйтеся розмічених пішохідних доріжок.",
+            "Викидайте все сміття у надані контейнери для переробки.",
+            "Побутові зручності доступні в зоні відпочинку водіїв у транспортному офісі.",
+            "Нічне паркування заборонене.",
+            "Якщо ви стали свідком або учасником інциденту, негайно повідомте менеджера."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Процедура безпеки кабіни",
+          "items": [
+            "Транспортні засоби НІКОЛИ не повинні залишатися без нагляду з ключами в замку запалювання. Під час паркування або постановки під рампу двері мають бути замкнені, а ключі передані відповідному представнику GXO."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Процедура постановки під рампу",
+          "items": [
+            "Дочекайтеся зеленого сигналу світлофора перед тим, як подавати назад до рампи.",
+            "Застосуйте гальмо причепа, відчепіть причіп і припаркуйте тягач на місцях для паркування з іншого боку двору.",
+            "Залишаючи причіп у зоні паркування, подайте назад до фіксованих упорів і застосуйте гальмо причепа.",
+            "НЕ намагайтеся причепити причіп, доки не отримаєте дозвіл."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "Кампанія BLACK",
+          "items": [],
+          "columns": [
+            {
+              "title": "Відчеплення",
+              "items": [
+                "Завжди спочатку застосуйте гальмо кабіни та причепа",
+                "Опустіть опорні лапи",
+                "Від'єднайте повітряні шланги",
+                "Зніміть запобіжну скобу (safety clip)",
+                "Потягніть ручку шкворня (kingpin)"
+              ]
+            },
+            {
+              "title": "Зчеплення",
+              "items": [
+                "З'єднайте шкворень (kingpin)",
+                "Встановіть запобіжну скобу (safety clip)",
+                "Під'єднайте повітряні шланги",
+                "Підніміть опорні лапи",
+                "Відпустіть гальмо причепа"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Забирання причепа",
+          "items": [
+            "НЕ намагайтеся забрати причіп без дозволу. Дочекайтеся зеленого світла та проведіть перевірки безпеки перед від'їздом із причепом.",
+            "НЕ намагайтеся забрати причіп, поки горить червоне світло. ЯКЩО світло червоне, повідомте транспортний офіс і дочекайтеся завершення необхідних перевірок перед поверненням до автомобіля."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Довкілля",
+          "items": [
+            "Негайно повідомляйте менеджера про будь-які розливи або екологічні проблеми."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Переміщення причепів/контейнерів на території",
+          "items": [
+            "Якщо причіп або контейнер потрібно перемістити на іншу рампу, його слід відвести від рампи, а двері ОБОВ'ЯЗКОВО зачинити перед переміщенням по двору."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+    "lt": {
+      "code": "lt",
+      "name": "Lithuanian",
+      "nativeName": "Lietuvių",
+      "flag": "assets/flags/lt.png",
+      "title": "GXO – EMG Nestle – Teritorijos taisyklės",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Patekimas ir sauga",
+          "items": [
+            "Greičio apribojimas teritorijoje yra 10 mph.",
+            "Teritorijoje galioja vienpusio eismo sistema.",
+            "Įjunkite avarinį šviesos signalą.",
+            "Išvažiavę iš apsaugos posto, pastatykite automobilį paskirtoje vietoje ir eikite į transporto biurą žemėlapyje pažymėtu pėsčiųjų taku.",
+            "Įvažiuojant į mūsų teritoriją gali būti atliekama atsitiktinė transporto priemonės ir asmens patikra.",
+            "Be transporto biuro, į sandėlį įeiti draudžiama be specialaus leidimo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "AAP",
+          "items": [
+            "Visada privaloma dėvėti saugos batus ir ryškiaspalvę liemenę.",
+            "Įsitikinkite, kad ryškiaspalvė liemenė yra visiškai užsegta, kad būtų užtikrintas 360° matomumas."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Gaisras / Amoniakas",
+          "items": [
+            "Suskambus pavojaus signalui arba GXO vadovo prašymu nedelsdami išjunkite variklį, eikite į aukščiau nurodytą susirinkimo vietą ir laukite tolesnių nurodymų.",
+            "NEPRADĖKITE jokio judėjimo, kol visi darbuotojai negrįš į pastatą, kiemas nebus laisvas ir negausite leidimo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "Mūsų teritorijoje taikoma nulinės tolerancijos politika vairavimui išgėrus; gali būti atliekamas alkoholio patikrinimas, o jei vairuotojas viršys leistiną ribą, rakteliai bus paimti ir iškviesta policija."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "Teritorijoje",
+          "items": [
+            "Rūkyti šioje teritorijoje DRAUDŽIAMA, išskyrus tam skirtą vietą priešais transporto biurą.",
+            "Vaikščiodami po kiemą visada naudokitės pažymėtais pėsčiųjų takais.",
+            "Visas atliekas meskite į tam skirtus rūšiavimo konteinerius.",
+            "Buitinės patalpos yra vairuotojų poilsio zonoje transporto biure.",
+            "Nakvoti ir palikti automobilį nakčiai draudžiama.",
+            "Jei matėte incidentą arba jame dalyvavote, nedelsdami praneškite vadovui."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Saugios kabinos procedūra",
+          "items": [
+            "Transporto priemonių NIEKADA negalima palikti be priežiūros su rakteliais užvedimo spynelėje. Pastačius automobilį aikštelėje arba prie rampos, durys turi būti užrakintos, o rakteliai perduoti atsakingam GXO darbuotojui."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Privažiavimo prie rampos procedūra",
+          "items": [
+            "Prieš važiuodami atbuline eiga prie rampos, palaukite žalios šviesos.",
+            "Įjunkite priekabos stabdį, atkabinkite priekabą ir pastatykite vilkiką stovėjimo vietose kitoje kiemo pusėje.",
+            "Palikdami priekabą stovėjimo zonoje, privažiuokite atbuline eiga prie stacionarių atramų ir įjunkite priekabos stabdį.",
+            "NEBANDYKITE prikabinti priekabos, kol neturite leidimo."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "BLACK kampanija",
+          "items": [],
+          "columns": [
+            {
+              "title": "Atkabinimas",
+              "items": [
+                "Visada pirmiausia įjunkite vilkiko ir priekabos stabdį",
+                "Nuleiskite atramines kojas",
+                "Atjunkite oro žarnas",
+                "Nuimkite apsauginį spaustuką (safety clip)",
+                "Patraukite balno kaiščio (kingpin) rankeną"
+              ]
+            },
+            {
+              "title": "Prikabinimas",
+              "items": [
+                "Sujunkite balno kaištį (kingpin)",
+                "Uždėkite apsauginį spaustuką (safety clip)",
+                "Prijunkite oro žarnas",
+                "Pakelkite atramines kojas",
+                "Atleiskite priekabos stabdį"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Priekabos išvežimas",
+          "items": [
+            "NEBANDYKITE išvežti priekabos be leidimo. Palaukite žalios šviesos ir prieš išvažiuodami atlikite saugos patikrinimus.",
+            "NEBANDYKITE išvežti priekabos, kol dega raudona šviesa. JEI dega raudona šviesa, praneškite transporto biurui ir palaukite, kol bus atlikti reikiami patikrinimai, prieš grįždami į transporto priemonę."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Aplinkosauga",
+          "items": [
+            "Nedelsdami praneškite vadovui apie bet kokius išsiliejimus ar aplinkosaugos problemas."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Priekabų/konteinerių perkėlimas kieme",
+          "items": [
+            "Jei priekabą ar konteinerį reikia perkelti prie kitos rampos, būtina atsitraukti nuo rampos ir PRIVALOMA uždaryti duris prieš važiuojant per kiemą."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+    "hu": {
+      "code": "hu",
+      "name": "Hungarian",
+      "nativeName": "Magyar",
+      "flag": "assets/flags/hu.png",
+      "title": "GXO – EMG Nestle – Telephelyi szabályok",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Belépés és biztonság",
+          "items": [
+            "A telephelyen a megengedett legnagyobb sebesség 10 mph.",
+            "A telephelyen egyirányú forgalmi rend van érvényben.",
+            "Kapcsolja be az elakadásjelzőt (vészvillogót).",
+            "A porta elhagyása után parkoljon le a kijelölt helyen, és gyalogoljon el a szállítási irodába a térképen jelölt gyalogos útvonalon.",
+            "A telephelyre történő belépéskor szúrópróbaszerű jármű- és személyi ellenőrzésre kerülhet sor.",
+            "A szállítási irodán kívül a raktárba való belépés engedély nélkül tilos."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "Egyéni védőeszközök (EVE)",
+          "items": [
+            "A biztonsági lábbeli és a láthatósági mellény viselése mindenkor kötelező.",
+            "Győződjön meg róla, hogy a láthatósági mellény teljesen be van zárva a 360°-os láthatóság érdekében."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Tűz / Ammónia",
+          "items": [
+            "Riasztás esetén vagy egy GXO vezető kérésére azonnal állítsa le a motort, menjen a fent jelölt gyülekezési pontra, és várja meg a további utasításokat.",
+            "NE induljon el, amíg minden munkatárs vissza nem tért az épületbe, az udvar nem szabad, és erre engedélyt nem kapott."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "Telephelyünkön zéró tolerancia van érvényben az ittas vezetéssel szemben; alkoholszondás ellenőrzés végezhető, és ha a sofőr túllépi a törvényes határértéket, a kulcsait visszatartjuk és értesítjük a rendőrséget."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "A telephelyen",
+          "items": [
+            "A telephelyen a dohányzás TILOS, kivéve a szállítási iroda előtt kijelölt dohányzóhelyet.",
+            "Az udvaron való közlekedéskor mindig használja a kijelölt gyalogos útvonalakat.",
+            "Minden hulladékot a kihelyezett szelektív gyűjtőedényekbe dobjon.",
+            "Szociális helyiségek a szállítási iroda sofőrpihenőjében állnak rendelkezésre.",
+            "Éjszakai parkolás nem engedélyezett.",
+            "Ha balesetet vagy rendkívüli eseményt lát, illetve érintett benne, azonnal jelentse egy vezetőnek."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Biztonságos fülke eljárás",
+          "items": [
+            "A járműveket SOHA nem szabad felügyelet nélkül hagyni a gyújtáskapcsolóban lévő kulcsokkal. Parkoláskor vagy rámpára álláskor az ajtókat be kell zárni, és a kulcsokat át kell adni az illetékes GXO kapcsolattartónak."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Rámpára állási eljárás",
+          "items": [
+            "Várja meg a zöld fényt, mielőtt betolat a rámpára.",
+            "Húzza be a pótkocsi féket, akassza le a pótkocsit, és parkolja le a vontatót az udvar túloldalán lévő parkolóhelyeken.",
+            "Ha pótkocsit hagy a parkolóterületen, tolasson rá a fix kerékékekre, és húzza be a pótkocsi féket.",
+            "NE próbálja felakasztani a pótkocsit, amíg erre engedélyt nem kapott."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "BLACK kampány",
+          "items": [],
+          "columns": [
+            {
+              "title": "Leakasztás",
+              "items": [
+                "Mindig először húzza be a vontató és a pótkocsi féket",
+                "Engedje le a támasztólábakat",
+                "Csatlakoztassa le a levegőcsöveket",
+                "Távolítsa el a biztonsági biztosítótűt (safety clip)",
+                "Húzza meg a királycsap (kingpin) kart"
+              ]
+            },
+            {
+              "title": "Felakasztás",
+              "items": [
+                "Csatlakoztassa a királycsapot (kingpin)",
+                "Helyezze vissza a biztonsági biztosítótűt (safety clip)",
+                "Csatlakoztassa a levegőcsöveket",
+                "Emelje fel a támasztólábakat",
+                "Engedje ki a pótkocsi féket"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Pótkocsi elvitele",
+          "items": [
+            "NE próbálja elvinni a pótkocsit engedély nélkül. Várja meg a zöld fényt, és végezze el a biztonsági ellenőrzéseket a pótkocsi elvitele előtt.",
+            "NE próbálja elvinni a pótkocsit, amíg a piros fény világít. HA a lámpa piros, értesítse a szállítási irodát, és várja meg a szükséges ellenőrzések befejezését, mielőtt visszatérne a járműhöz."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Környezetvédelem",
+          "items": [
+            "Minden szivárgást vagy környezetvédelmi problémát azonnal jelentsen egy vezetőnek."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Pótkocsik/konténerek mozgatása az udvaron",
+          "items": [
+            "Ha egy pótkocsit vagy konténert másik rámpára kell áthelyezni, le kell húzni a rámpáról, és az ajtókat KÖTELEZŐ bezárni, mielőtt áthaladna az udvaron."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row11_image17.png"
+          ]
+        }
+      ],
+      "footer": "Reference | Name | Document Owner: | Approved by | Version: | Issued: | F-H&S 23-00-04 | Workplace Transport Site Instructions | QHSE | QHSE and Facilities Manager | 02 | December 24"
+    },
+    "sq": {
+      "code": "sq",
+      "name": "Albanian",
+      "nativeName": "Shqip",
+      "flag": "assets/flags/sq.png",
+      "title": "GXO – EMG Nestle – Rregullat e Objektit",
+      "siteMap": "assets/rules/site_map.png",
+      "sections": [
+        {
+          "id": "section_1",
+          "heading": "Hyrja dhe Siguria",
+          "items": [
+            "Kufiri i shpejtësisë në objekt është 10 mph.",
+            "Është në fuqi një sistem me një drejtim.",
+            "Ndizni dritat e emergjencës (katër sinjalet).",
+            "Pasi të dilni nga porta e sigurisë, parkoni në vendin e caktuar dhe ecni deri te zyra e transportit përmes kalimit për këmbësorë të treguar në hartë.",
+            "Kur hyni në objektin tonë, mund t'i nënshtroheni një kontrolli të rastësishëm të automjetit dhe personal.",
+            "Përveç zyrës së transportit, nuk lejohet hyrja në magazinë pa autorizim."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row1_image2.png",
+            "assets/rules/row1_image3.png",
+            "assets/rules/row1_image4.png",
+            "assets/rules/row1_image5.jpeg"
+          ]
+        },
+        {
+          "id": "section_2",
+          "heading": "Pajisjet Mbrojtëse Personale (PMP)",
+          "items": [
+            "Duhet të mbani veshur këpucë sigurie dhe jelek me dukshmëri të lartë në çdo kohë.",
+            "Sigurohuni që jeleku me dukshmëri të lartë të jetë i mbyllur plotësisht për të garantuar dukshmëri 360°."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row2_image6.png"
+          ]
+        },
+        {
+          "id": "section_3",
+          "heading": "Zjarr / Amoniak",
+          "items": [
+            "Kur bie alarmi ose me kërkesë të një menaxheri të GXO, fikni menjëherë motorin, shkoni te pika e grumbullimit e treguar më sipër dhe prisni udhëzime të mëtejshme.",
+            "MOS filloni asnjë lëvizje derisa i gjithë stafi të jetë kthyer në ndërtesë, oborri të jetë i lirë dhe të keni marrë leje."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row3_image7.jpeg"
+          ]
+        },
+        {
+          "id": "section_4",
+          "heading": "",
+          "items": [
+            "Ekziston një politikë e tolerancës zero ndaj drejtimit të mjetit nën ndikimin e alkoolit në objektin tonë; mund të kryhet testi i alkoolit dhe, nëse një shofer kalon kufirin ligjor, çelësat do t'i mbahen dhe do të njoftohet policia."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row4_image8.png"
+          ]
+        },
+        {
+          "id": "section_5",
+          "heading": "Në Objekt",
+          "items": [
+            "NDALOHET pirja e duhanit në këtë objekt, përveç në zonën e caktuar përballë zyrës së transportit.",
+            "Kur hyni në oborr, ndiqni gjithmonë kalimet e shënuara për këmbësorë.",
+            "Hidhni të gjitha mbeturinat në koshat e riciklimit në dispozicion.",
+            "Ambientet e pushimit janë të disponueshme në zonën e shoferëve te zyra e transportit.",
+            "Nuk lejohet parkimi gjatë natës.",
+            "Nëse jeni dëshmitar ose i përfshirë në një incident, raportojeni menjëherë te një menaxher."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row5_image9.jpeg",
+            "assets/rules/row5_image10.png"
+          ]
+        },
+        {
+          "id": "section_6",
+          "heading": "Procedura e Kabinës së Sigurt",
+          "items": [
+            "Automjetet NUK DUHET të lihen kurrë pa mbikëqyrje me çelësat në ndezje. Kur parkohen ose vendosen në rampë, dyert duhet të mbyllen me çelës dhe çelësat t'i dorëzohen personit përgjegjës të GXO."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row6_image11.png"
+          ]
+        },
+        {
+          "id": "section_7",
+          "heading": "Procedura e Vendosjes në Rampë",
+          "items": [
+            "Prisni dritën jeshile para se të ecni mbrapsht drejt rampës.",
+            "Vendosni frenin e rimorkios, shkëputni rimorkion dhe parkoni kokën e kamionit në vendet e parkimit në anën tjetër të oborrit.",
+            "Kur lini një rimorkio në zonën e parkimit, ecni mbrapsht mbi bllokuesit fiksë të rrotave dhe vendosni frenin e rimorkios.",
+            "MOS u përpiqni ta lidhni rimorkion derisa të jeni të autorizuar."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row7_image12.jpeg",
+            "assets/rules/row7_image13.png"
+          ]
+        },
+        {
+          "id": "section_8",
+          "heading": "Fushata BLACK",
+          "items": [],
+          "columns": [
+            {
+              "title": "Shkëputja",
+              "items": [
+                "Vendosni gjithmonë fillimisht frenin e kabinës dhe të rimorkios",
+                "Ulni këmbët mbështetëse",
+                "Shkëputni tubat e ajrit",
+                "Hiqni kapësen e sigurisë (safety clip)",
+                "Tërhiqni levën e kunjit qendror (kingpin)"
+              ]
+            },
+            {
+              "title": "Lidhja",
+              "items": [
+                "Lidhni kunjin qendror (kingpin)",
+                "Vendosni kapësen e sigurisë (safety clip)",
+                "Lidhni tubat e ajrit",
+                "Ngrini këmbët mbështetëse",
+                "Lironi frenin e rimorkios"
+              ]
+            }
+          ],
+          "images": [
+            "assets/rules/row8_image14.png"
+          ]
+        },
+        {
+          "id": "section_9",
+          "heading": "Largimi i Rimorkios suaj",
+          "items": [
+            "MOS u përpiqni ta largoni rimorkion pa autorizim. Prisni dritën jeshile dhe kryeni kontrollet e sigurisë para se ta largoni rimorkion.",
+            "MOS u përpiqni ta largoni rimorkion ndërsa drita e kuqe është e ndezur. NËSE drita është e kuqe, njoftoni zyrën e transportit dhe prisni përfundimin e kontrolleve të nevojshme para se të ktheheni te automjeti."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row9_image15.jpeg"
+          ]
+        },
+        {
+          "id": "section_10",
+          "heading": "Mjedisi",
+          "items": [
+            "Raportoni menjëherë te një menaxher çdo derdhje ose problem mjedisor."
+          ],
+          "columns": [],
+          "images": [
+            "assets/rules/row10_image16.gif"
+          ]
+        },
+        {
+          "id": "section_11",
+          "heading": "Lëvizjet e Rimorkiove/Kontejnerëve në Oborr",
+          "items": [
+            "Nëse një rimorkio ose kontejner duhet të zhvendoset në një rampë tjetër, duhet të tërhiqet nga rampa dhe dyert DUHET të mbyllen para se të lëvizë nëpër oborr."
           ],
           "columns": [],
           "images": [
