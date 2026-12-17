@@ -463,7 +463,7 @@ function handleCompanyInput() {
   const seen = new Set();
   const companies = [];
   for (const d of state.allDriversCache) {
-    if (d.company && !seen.has(d.companyLower) && d.companyLower.includes(q)) {
+    if (d.company && !seen.has(d.companyLower) && (d.companyLower || "").startsWith(q)) {
       seen.add(d.companyLower);
       companies.push(d.company);
     }
@@ -722,7 +722,6 @@ function bindEvents() {
   });
 
   els.driverNameInput.addEventListener("input", handleNameInput);
-  els.driverNameInput.addEventListener("focus", handleNameInput);
   els.companyInput.addEventListener("input", handleCompanyInput);
 
   els.clearDriverBtn.addEventListener("click", () => {

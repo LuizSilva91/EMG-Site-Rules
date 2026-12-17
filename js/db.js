@@ -90,13 +90,8 @@ async function searchDriversByName(query, limit = 8) {
   const q = normalizeText(query);
   if (!q) return [];
   const all = await getAllDrivers();
-  const matches = all.filter((d) => d.nameLower.includes(q));
-  matches.sort((a, b) => {
-    const aStarts = a.nameLower.startsWith(q) ? 0 : 1;
-    const bStarts = b.nameLower.startsWith(q) ? 0 : 1;
-    if (aStarts !== bStarts) return aStarts - bStarts;
-    return (b.lastCheckInAt || 0) - (a.lastCheckInAt || 0);
-  });
+  const matches = all.filter((d) => (d.nameLower || "").startsWith(q));
+  matches.sort((a, b) => (b.lastCheckInAt || 0) - (a.lastCheckInAt || 0));
   return matches.slice(0, limit);
 }
 
