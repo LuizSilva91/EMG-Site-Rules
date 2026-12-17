@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -23,7 +23,10 @@
       </div>
 
       <div class="topbar-actions">
-        <img src="assets/logo_2.png" alt="Nestlé" class="partner-logo" />
+        <img src="assets/logo_2.png" alt="Road to Zero" class="partner-logo" />
+        <button type="button" id="themeToggleBtn" class="btn btn-ghost btn-sm" title="Toggle Dark Theme" aria-label="Toggle Dark Theme">
+          <span id="themeToggleIcon" aria-hidden="true">☀️</span>
+        </button>
         <button type="button" id="openAdminBtn" class="btn btn-ghost btn-sm" title="Admin Panel">
           <span aria-hidden="true">🔒</span>
           <span id="adminBtnLabel">Admin Panel</span>
@@ -31,9 +34,9 @@
       </div>
     </header>
 
-    <!-- Main Content -->
+        <!-- Main Content -->
     <main class="main-content">
-      <!-- STEP 1: Language + Driver Identity -->
+      <!-- STEP 1: Language Selection -->
       <section id="screenStep1" class="card screen active">
         <div id="welcomeHero" class="welcome-hero">
           <div class="hero-top-row">
@@ -42,7 +45,7 @@
           </div>
           <h2 id="welcomeTitle" class="hero-title">Welcome Driver — GXO EMG</h2>
           <p id="welcomeSubtitle" class="hero-subtitle">
-            Select your language and enter your details below to complete your 24-hour site safety check-in.
+            Select your language to begin your 24-hour site safety check-in.
           </p>
           <div class="hero-chips">
             <span class="hero-chip"><span aria-hidden="true">🚗</span> <span id="chipSpeed">10 mph Speed Limit</span></span>
@@ -51,6 +54,14 @@
           </div>
         </div>
 
+        <div class="section-block">
+          <h2 id="selectLangHeading" class="block-title">Select your language</h2>
+          <div id="languageGrid" class="language-grid" role="radiogroup" aria-label="Language selection"></div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Driver Name & Company -->
+      <section id="screenStep2" class="card screen hidden">
         <div id="flowStrip" class="flow-strip" aria-hidden="true">
           <span class="flow-pill active" id="flowStep1">1. Details</span>
           <span class="flow-arrow">&rarr;</span>
@@ -60,11 +71,6 @@
         </div>
 
         <div class="checkin-form-dock">
-          <div class="section-block">
-            <h2 id="selectLangHeading" class="block-title">Select your language</h2>
-            <div id="languageGrid" class="language-grid" role="radiogroup" aria-label="Language selection"></div>
-          </div>
-
           <div class="form-grid">
             <div class="field-group autocomplete-wrapper">
               <label for="driverNameInput" id="fullNameLabel">Driver Full Name</label>
@@ -123,7 +129,10 @@
 
           <p id="step1Error" class="error-banner hidden" role="alert"></p>
 
-          <div class="card-footer" id="step1Footer">
+          <div class="card-footer split" id="step1Footer">
+            <button type="button" id="backToLangBtn" class="btn btn-outline btn-lg">
+              &larr; <span id="backBtnTextLang">Back</span>
+            </button>
             <button type="button" id="toStep2Btn" class="btn btn-primary btn-lg">
               Continue to Site Rules &rarr;
             </button>
@@ -131,8 +140,8 @@
         </div>
       </section>
 
-      <!-- STEP 2: Site Rules & Acknowledgement -->
-      <section id="screenStep2" class="card screen hidden">
+      <!-- STEP 3: Site Rules & Acknowledgement -->
+      <section id="screenStep3" class="card screen hidden">
         <div class="rules-topbar">
           <div>
             <h2 id="rulesDocTitle" class="rules-title">GXO – EMG Nestle – Site Rules</h2>
@@ -169,8 +178,8 @@
         </div>
       </section>
 
-      <!-- STEP 3: Driver Photo Capture -->
-      <section id="screenStep3" class="card screen hidden">
+      <!-- STEP 4: Driver Photo Capture -->
+      <section id="screenStep4" class="card screen hidden">
         <p id="photoHint" class="photo-hint">
           Please look at the camera and take a clear photo. This replaces your previous photo.
         </p>
@@ -225,7 +234,7 @@
         </div>
       </section>
 
-      <!-- STEP 4: Confirmation -->
+      <!-- STEP 5: Confirmation -->
       <section id="screenSuccess" class="card screen success-screen hidden">
         <div class="success-icon" aria-hidden="true">&#10003;</div>
         <h2 id="successTitle">Check-In Complete</h2>

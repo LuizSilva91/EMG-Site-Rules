@@ -40,11 +40,14 @@ const els = {
   appShell: document.getElementById("appShell"),
   headerTitle: document.getElementById("headerTitle"),
   adminBtnLabel: document.getElementById("adminBtnLabel"),
+  themeToggleBtn: document.getElementById("themeToggleBtn"),
+  themeToggleIcon: document.getElementById("themeToggleIcon"),
   screens: {
     1: document.getElementById("screenStep1"),
     2: document.getElementById("screenStep2"),
     3: document.getElementById("screenStep3"),
-    4: document.getElementById("screenSuccess"),
+    4: document.getElementById("screenStep4"),
+    5: document.getElementById("screenSuccess"),
   },
   welcomeHero: document.getElementById("welcomeHero"),
   welcomeTitle: document.getElementById("welcomeTitle"),
@@ -77,6 +80,9 @@ const els = {
   expressRedoBtn: document.getElementById("expressRedoBtn"),
   step1Error: document.getElementById("step1Error"),
   step1Footer: document.getElementById("step1Footer"),
+  toStep2Btn: document.getElementById("toStep2Btn"),
+  backToLangBtn: document.getElementById("backToLangBtn"),
+  backBtnTextLang: document.getElementById("backBtnTextLang"),
   toStep2Btn: document.getElementById("toStep2Btn"),
 
   rulesDocTitle: document.getElementById("rulesDocTitle"),
@@ -225,9 +231,10 @@ function applyUiLanguage() {
 
   els.successTitle.textContent = t(L, "successTitle");
   els.nextDriverBtn.textContent = t(L, "nextDriverBtn");
+  els.backBtnTextLang.textContent = t(L, "back");
 
   renderLanguageButtons();
-  if (state.step === 2) {
+  if (state.step === 3) {
     renderRulesScreen();
   }
   if (state.matchedDriver) {
@@ -278,7 +285,8 @@ function setLanguage(code) {
 
 function goToStep(stepNum) {
   state.step = stepNum;
-  if (stepNum !== 3) {
+  document.documentElement.classList.toggle("camera-light-mode", stepNum === 4);
+  if (stepNum !== 4) {
     camera.stop();
   }
   Object.entries(els.screens).forEach(([k, sec]) => {
@@ -556,7 +564,7 @@ function showSuccessScreen(driver, isExpress) {
     </div>
   `;
 
-  goToStep(4);
+  goToStep(5);
 
   let seconds = 6;
   const updateCount = () => {
@@ -708,12 +716,29 @@ async function exportLogsCsv() {
   URL.revokeObjectURL(url);
 }
 
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  if (els.themeToggleIcon) {
+    els.themeToggleIcon.textContent = isDark ? "☀️" : "🌙";
+  }
+  localStorage.setItem("gxo_theme", isDark ? "dark" : "light");
+}
+
 /* ---------------- Event Wiring ---------------- */
 
 function bindEvents() {
   els.languageGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-lang]");
-    if (btn) setLanguage(btn.dataset.lang);
+    if (btn) {
+      setLanguage(btn.dataset.lang);
+      goToStep(2);
+    }
+  });
+
+  els.themeToggleBtn.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    applyTheme(current === "dark" ? "light" : "dark");
   });
 
   els.rulesMiniLangs.addEventListener("click", (e) => {
@@ -757,6 +782,8 @@ function bindEvents() {
     }
   });
 
+  els.backToLangBtn.addEventListener("click", () => goToStep(1));
+
   els.expressConfirmBtn.addEventListener("click", async () => {
     if (!state.matchedDriver) return;
     const updated = await saveExpressCheckIn(state.matchedDriver.id, state.language);
@@ -768,7 +795,7 @@ function bindEvents() {
     state.forceFullFlow = true;
     updateExpressPassCard();
     renderRulesScreen();
-    goToStep(2);
+    goToStep(3);
   });
 
   els.toStep2Btn.addEventListener("click", async () => {
@@ -787,7 +814,7 @@ function bindEvents() {
 
     showBanner(els.step1Error, "");
     renderRulesScreen();
-    goToStep(2);
+    goToStep(3);
   });
 
   els.siteMapContainer.addEventListener("click", () => {
@@ -805,19 +832,19 @@ function bindEvents() {
     if (els.ackCheckbox.checked) showBanner(els.step2Error, "");
   });
 
-  els.backToStep1Btn.addEventListener("click", () => goToStep(1));
+  els.backToStep1Btn.addEventListener("click", () => goToStep(2));
 
   els.toStep3Btn.addEventListener("click", () => {
     if (!els.ackCheckbox.checked) {
       showBanner(els.step2Error, t(state.language, "validationCheckBox"));
       return;
     }
-    goToStep(3);
+    goToStep(4);
     startCameraStep();
   });
 
   els.backToStep2Btn.addEventListener("click", () => {
-    goToStep(2);
+    goToStep(3);
   });
 
   els.switchCameraBtn.addEventListener("click", async () => {
@@ -1029,6 +1056,7 @@ async function init() {
       ? `Browser persistent storage: ${persistInfo.persisted ? "Active (protected)" : "Standard"}`
       : "Local IndexedDB storage active";
   }
+  applyTheme(localStorage.getItem("gxo_theme") || "dark");
   bindEvents();
   applyUiLanguage();
   goToStep(1);

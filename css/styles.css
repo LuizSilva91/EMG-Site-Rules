@@ -193,6 +193,14 @@ html, body {
   gap: 14px;
 }
 
+#screenStep2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 14px;
+}
+
 .welcome-hero {
   background: linear-gradient(135deg, #f8fafc 0%, #fff7ed 100%);
   border: 1px solid #fed7aa;
@@ -1344,4 +1352,167 @@ input[type="search"]:focus {
   .rule-icons img {
     max-height: 60px;
   }
+}
+
+/* ---------------- Dark Theme ---------------- */
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --navy: #020617;
+  --success: #4ade80;
+  --success-bg: #14532d;
+  --warning: #fbbf24;
+  --warning-bg: #451a03;
+  --danger: #f87171;
+  --danger-bg: #450a0a;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] html,
+[data-theme="dark"] body {
+  background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #020617 100%);
+}
+
+[data-theme="dark"] .topbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .welcome-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-color: #334155;
+}
+
+[data-theme="dark"] .hero-title,
+[data-theme="dark"] .block-title,
+[data-theme="dark"] .rule-body h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .hero-chip,
+[data-theme="dark"] .black-col,
+[data-theme="dark"] .btn-outline {
+  background: #0f172a;
+  border-color: #334155;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .btn-outline:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+[data-theme="dark"] .flow-pill {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .flow-pill.active,
+[data-theme="dark"] .lang-btn.selected,
+[data-theme="dark"] .mini-lang-btn.selected,
+[data-theme="dark"] .ack-box {
+  background: rgba(255, 79, 0, 0.14);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .lang-btn,
+[data-theme="dark"] .mini-lang-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: var(--ink);
+}
+
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="search"] {
+  background: #0f172a;
+  border-color: #334155;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .clear-input-btn {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .autocomplete-list {
+  background: #1e293b;
+  border-color: var(--primary);
+}
+
+[data-theme="dark"] .autocomplete-item {
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .autocomplete-item:hover,
+[data-theme="dark"] .autocomplete-item:active {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .express-card {
+  background: rgba(20, 83, 45, 0.35);
+  border-color: var(--success);
+}
+
+[data-theme="dark"] .rule-row,
+[data-theme="dark"] .admin-driver-row,
+[data-theme="dark"] .map-modal-body {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .log-table th,
+[data-theme="dark"] .log-table td {
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .danger-zone {
+  background: rgba(127, 29, 29, 0.25);
+  border-color: #7f1d1d;
+}
+
+/* ---------------- Camera Screen Fill-Light (Pure White) ---------------- */
+html.camera-light-mode,
+html.camera-light-mode[data-theme="dark"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  background: #ffffff;
+}
+
+html.camera-light-mode body,
+html.camera-light-mode[data-theme="dark"] body {
+  background: #ffffff;
+}
+
+html.camera-light-mode .card,
+html.camera-light-mode[data-theme="dark"] .card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: none;
+}
+
+html.camera-light-mode .photo-hint,
+html.camera-light-mode[data-theme="dark"] .photo-hint {
+  color: #0f172a;
+}
+
+html.camera-light-mode .btn-outline,
+html.camera-light-mode[data-theme="dark"] .btn-outline {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
 }
