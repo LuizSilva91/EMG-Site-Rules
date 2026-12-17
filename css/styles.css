@@ -1354,6 +1354,12 @@ input[type="search"]:focus {
   }
 }
 
+.version-badge {
+  font-size: 0.75rem;
+  color: var(--muted);
+  opacity: 0.75;
+}
+
 /* ---------------- One-Way Site Map Arrows ---------------- */
 .map-overlay-wrap {
   position: relative;

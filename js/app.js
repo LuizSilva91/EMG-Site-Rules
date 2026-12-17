@@ -1058,6 +1058,22 @@ async function init() {
   applyUiLanguage();
   goToStep(1);
   registerServiceWorker();
+  displayAppVersion();
+
+async function displayAppVersion() {
+  const el = document.getElementById("appVersionBadge");
+  if (!el) return;
+
+  let version = typeof APP_VERSION !== "undefined" ? APP_VERSION : "unknown";
+
+  if ("caches" in window) {
+    const keys = await caches.keys();
+    const active = keys.filter((k) => k.startsWith("gxo-driver-checkin-")).pop();
+    if (active) version = active.replace("gxo-driver-checkin-", "");
+  }
+
+  el.textContent = `Version: ${version}`;
+  }
 }
 
 init();

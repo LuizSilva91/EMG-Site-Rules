@@ -1,4 +1,5 @@
-const CACHE_NAME = "gxo-driver-checkin-v1.0.1";
+importScripts("./js/version.js");
+const CACHE_NAME = `gxo-driver-checkin-${APP_VERSION}`;
 
 const PRECACHE_ASSETS = [
   "./",
